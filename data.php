@@ -19,7 +19,7 @@ $jumlah = mysqli_num_rows($hasil);
 
 <table border="1">
     <tr>
-        <th>No</th>
+        <th>Nooo</th>
         <th>No Anggota</th>
         <th>Nama Lengkap</th>
         <th>Email</th>
@@ -42,18 +42,25 @@ $jumlah = mysqli_num_rows($hasil);
         <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
         <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
         <td>
-            <a href="detail.php?id=<?php echo urlencode($baris["id"]); ?>">Detail</a>
+            <a href="detail.php?id=<?php echo urlencode($baris["id"]); ?>">Detaill</a>
+            <a href="edit_anggota.php?id = $data['id']; ?>">
+                Edit 
+            </a>
 
-            <form action="hapus.php" method="post"
+            <form action="hapus_anggota.php" method="post"
                 onsubmit="return confirm('Yakin ingin menghapus data ini?');">
                 <input type="hidden" name="id" value="<?php echo htmlspecialchars($baris["id"]); ?>">
-                <button type="submit">Hapus</button>
+                <button type="submit">Hapuss</button>
             </form>
+
         </td>
     </tr>
     <?php } ?>
 
 </table>
+<button>
+    <a href="form_anggota.php">Kembali ke form</a>
+</button>
 
 <p>Jumlah Data: <?php echo $jumlah; ?></p>
 
